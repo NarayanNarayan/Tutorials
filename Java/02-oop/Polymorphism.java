@@ -20,7 +20,8 @@ public class Polymorphism {
         
         demonstrateRuntimePolymorphism();
         demonstrateCompileTimePolymorphism();
-        demonstrateUpcastingDowncasting();
+        demonstrateUpcasting();
+        demonstrateDowncasting();
         demonstrateInstanceof();
     }
     
@@ -65,20 +66,78 @@ public class Polymorphism {
     }
     
     /**
-     * Upcasting and Downcasting
+     * Upcasting: child reference assigned to parent type (implicit, safe)
      */
-    private static void demonstrateUpcastingDowncasting() {
-        System.out.println("--- Upcasting and Downcasting ---");
+    private static void demonstrateUpcasting() {
+        System.out.println("--- Upcasting ---");
         
-        // Upcasting: Child to Parent (implicit, safe)
+        // Child object stored in parent reference (implicit upcast)
         Animal animal = new Dog("Max", "German Shepherd");
-        animal.makeSound(); // Calls Dog's makeSound
+        animal.makeSound(); // Runtime: Dog's overridden makeSound()
         
-        // Downcasting: Parent to Child (explicit, needs instanceof check)
-        if (animal instanceof Dog) {
-            Dog dog = (Dog) animal; // Explicit cast
-            dog.bark(); // Can now call Dog-specific method
+        // Parent reference only exposes Animal API — not bark()
+        // animal.bark(); // COMPILE ERROR: bark() is not in Animal
+        
+        Shape shape = new Circle(4.0);
+        shape.draw(); // Runtime: Circle's draw()
+        
+        System.out.println();
+    }
+    
+    /**
+     * Downcasting: parent reference cast back to child type (explicit)
+     */
+    private static void demonstrateDowncasting() {
+        System.out.println("--- Downcasting ---");
+        
+        // 1. Access child-only methods after upcast
+        Animal pet = new Dog("Rex", "Bulldog");
+        pet.makeSound();
+        
+        if (pet instanceof Dog) {
+            Dog rex = (Dog) pet; // explicit downcast
+            rex.bark();
         }
+        
+        // 2. Wrong runtime type — always check before casting
+        Animal kitty = new Cat("Mittens", "Persian");
+        if (kitty instanceof Dog) {
+            ((Dog) kitty).bark(); // never runs for a Cat
+        } else {
+            System.out.println("Cannot cast Cat to Dog — different runtime type");
+        }
+        
+        if (kitty instanceof Cat) {
+            Cat mittens = (Cat) kitty;
+            mittens.scratch();
+        }
+        
+        // 3. Downcasting in a polymorphic collection
+        Animal[] animals = {
+            new Dog("Buddy", "Labrador"),
+            new Cat("Whiskers", "Persian")
+        };
+        
+        for (Animal a : animals) {
+            if (a instanceof Dog dog) {
+                dog.bark();
+            } else if (a instanceof Cat cat) {
+                cat.scratch();
+            }
+        }
+        
+        // 4. Shape hierarchy: parent ref → child type for subtype data
+        Shape shape = new Circle(5.0);
+        System.out.println("Generic area(): " + shape.area());
+        
+        if (shape instanceof Circle circle) {
+            System.out.println("Radius after downcast: " + circle.getRadius());
+            circle.draw();
+        }
+        
+        // Unsafe without check: ClassCastException at runtime
+        // Shape squareRef = new Square(3.0);
+        // Circle bad = (Circle) squareRef; // throws ClassCastException
         
         System.out.println();
     }
@@ -249,6 +308,10 @@ class Circle extends Shape {
     public double area() {
         return Math.PI * radius * radius;
     }
+    
+    public double getRadius() {
+        return radius;
+    }
 }
 
 class Square extends Shape {
@@ -290,8 +353,9 @@ class Square extends Shape {
  * - Can access overridden methods
  * 
  * Downcasting:
- * - Parent reference cast to child type
- * - Explicit and requires instanceof check
- * - Can access child-specific methods
+ * - Parent reference cast to child type: Child c = (Child) parentRef;
+ * - Explicit cast; use instanceof (or pattern matching) first
+ * - Needed to call methods/fields only on the child class
+ * - Wrong runtime type causes ClassCastException
  */
 

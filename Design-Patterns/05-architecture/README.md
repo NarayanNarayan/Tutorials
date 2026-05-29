@@ -1,0 +1,17 @@
+# Architecture Patterns
+
+- [MVC](MVC/README.md)
+- [MVP](MVP/README.md)
+- [MVVM](MVVM/README.md)
+- [Layered Architecture](LayeredArchitecture/README.md)
+- [Hexagonal](Hexagonal/README.md)
+- [Clean Architecture](CleanArchitecture/README.md)
+- [Microservices](Microservices/README.md)
+- [Event Driven](EventDriven/README.md)
+- [CQRS](CQRS/README.md)
+- [Event Sourcing](EventSourcing/README.md)
+- [Saga](Saga/README.md)
+- [Api Gateway](ApiGateway/README.md)
+- [BFF](BFF/README.md)
+- [Circuit Breaker](CircuitBreaker/README.md)
+- [Bulkhead](Bulkhead/README.md)

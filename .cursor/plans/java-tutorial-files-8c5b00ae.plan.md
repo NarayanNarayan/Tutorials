@@ -1,4 +1,10 @@
-<!-- 8c5b00ae-37cf-4748-8739-35f586f17cb9 35ef5a3d-0687-4859-8ddc-da1c6c8d405b -->
+---
+name: Java Tutorial Files Structure
+overview: ""
+todos: []
+isProject: false
+---
+
 # Java Tutorial Files Structure
 
 ## Organization Strategy

@@ -13,6 +13,12 @@ Welcome to the comprehensive Java tutorial covering all major features and conce
 7. [New Features](#07-new-features) - Features from Java 8, 9, 11, 14, 17, 21+
 8. [Multithreading](#08-multithreading) - Threads, Executors, Futures, Virtual Threads, Structured Concurrency
 9. [Synchronization](#09-synchronization) - Synchronized blocks, Locks, Semaphores, ThreadLocal, Scoped Values
+10. [Idioms](#10-idioms) - Dependency injection, try-with-resources
+
+## Design Patterns
+
+- [Design-Patterns/](../Design-Patterns/) - Cross-language GoF + beyond-GoF (81 patterns)
+- [docs/idioms/](docs/idioms/) - Java-specific idiom guides
 
 ## Prerequisites
 

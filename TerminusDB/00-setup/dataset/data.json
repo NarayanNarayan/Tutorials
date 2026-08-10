@@ -1,0 +1,172 @@
+[
+  { "@type": "Country", "name": "Ireland" },
+  { "@type": "Country", "name": "Spain" },
+
+  {
+    "@type": "Person",
+    "@capture": "p_alice",
+    "name": "Alice Murphy",
+    "birthDate": "1980-04-12",
+    "nicknames": ["Al", "Ali"],
+    "address": {
+      "@type": "Address",
+      "street": "1 Main Street",
+      "city": "Dublin",
+      "country": "Country/Ireland"
+    }
+  },
+  {
+    "@type": "Person",
+    "@capture": "p_bob",
+    "name": "Bob Kelly",
+    "birthDate": "1975-09-30"
+  },
+  {
+    "@type": "Person",
+    "@capture": "p_carla",
+    "name": "Carla Diaz",
+    "birthDate": "1990-01-22",
+    "nicknames": ["Car"],
+    "address": {
+      "@type": "Address",
+      "street": "8 Calle Mayor",
+      "city": "Madrid",
+      "country": "Country/Spain"
+    }
+  },
+  { "@type": "Person", "@capture": "p_dan", "name": "Dan O'Neill", "birthDate": "1968-06-05" },
+  { "@type": "Person", "@capture": "p_erin", "name": "Erin Walsh", "birthDate": "1995-11-17" },
+  { "@type": "Person", "@capture": "p_frank", "name": "Frank Byrne" },
+
+  {
+    "@type": "Studio",
+    "@capture": "s_lumen",
+    "name": "Lumen Pictures",
+    "founded": "1998",
+    "headquarters": {
+      "@type": "Address",
+      "street": "22 Quay Road",
+      "city": "Dublin",
+      "country": "Country/Ireland"
+    }
+  },
+  { "@type": "Studio", "@capture": "s_northgate", "name": "Northgate Films", "founded": "2011" },
+
+  {
+    "@type": "Film",
+    "@capture": "f_tide",
+    "title": "The Tide",
+    "year": 2021,
+    "genre": "sci_fi",
+    "budget": 1200000.50,
+    "cast": [{ "@ref": "p_alice" }, { "@ref": "p_bob" }, { "@ref": "p_carla" }],
+    "chapters": ["Arrival", "The Signal", "Undertow", "Surface"],
+    "seatGrid": [[1, 2, 3], [4, 5, 6]],
+    "producer": { "@ref": "s_lumen" },
+    "extra": { "awards": ["Best VFX"], "imdb": 7.4, "runtimeMinutes": 118 }
+  },
+  {
+    "@type": "Film",
+    "@capture": "f_wave",
+    "title": "Second Wave",
+    "year": 2024,
+    "genre": "drama",
+    "budget": 450000,
+    "cast": [{ "@ref": "p_carla" }, { "@ref": "p_erin" }],
+    "chapters": ["Before", "After"],
+    "seatGrid": [[1, 2], [3, 4]],
+    "producer": { "@ref": "s_northgate" }
+  },
+  {
+    "@type": "Film",
+    "@capture": "f_salt",
+    "title": "Salt Roads",
+    "year": 2019,
+    "genre": "documentary",
+    "budget": 90000,
+    "cast": [{ "@ref": "p_dan" }],
+    "chapters": ["The Coast"],
+    "seatGrid": [[1]],
+    "producer": { "@ref": "s_lumen" },
+    "extra": { "imdb": 8.1 }
+  },
+  {
+    "@type": "Film",
+    "@capture": "f_night",
+    "title": "Night Shift",
+    "year": 2022,
+    "genre": "thriller",
+    "budget": 2750000,
+    "cast": [{ "@ref": "p_alice" }, { "@ref": "p_frank" }, { "@ref": "p_erin" }],
+    "chapters": ["Clock In", "Midnight", "Clock Out"],
+    "seatGrid": [[1, 2], [3, 4], [5, 6]],
+    "producer": { "@ref": "s_northgate" }
+  },
+  {
+    "@type": "Film",
+    "@capture": "f_paper",
+    "title": "Paper Moonlight",
+    "year": 2018,
+    "genre": "comedy",
+    "cast": [{ "@ref": "p_bob" }, { "@ref": "p_dan" }],
+    "chapters": ["Act One", "Act Two", "Act Three"],
+    "seatGrid": [[1, 2, 3]],
+    "producer": { "@ref": "s_lumen" }
+  },
+
+  {
+    "@type": "Venue",
+    "@capture": "v_savoy",
+    "name": "Savoy",
+    "capacity": 300,
+    "location": { "@type": "Coordinate", "latitude": 53.349, "longitude": -6.26 },
+    "contact": { "@type": "ContactMethod", "email": "box@savoy.example" }
+  },
+  {
+    "@type": "Venue",
+    "@capture": "v_lighthouse",
+    "name": "Lighthouse",
+    "capacity": 180,
+    "location": { "@type": "Coordinate", "latitude": 53.348, "longitude": -6.271 },
+    "contact": { "@type": "ContactMethod", "phone": "+353-1-000-0000" }
+  },
+
+  {
+    "@type": "Screening",
+    "film": { "@ref": "f_tide" },
+    "venue": { "@ref": "v_savoy" },
+    "evening": "2021-11-05T19:30:00Z",
+    "ticketPrice": 12.50
+  },
+  {
+    "@type": "Screening",
+    "film": { "@ref": "f_tide" },
+    "venue": { "@ref": "v_lighthouse" },
+    "matinee": "2021-11-06T14:00:00Z",
+    "ticketPrice": 9.00
+  },
+  {
+    "@type": "Screening",
+    "film": { "@ref": "f_night" },
+    "venue": { "@ref": "v_savoy" },
+    "evening": "2022-08-19T21:00:00Z",
+    "ticketPrice": 14.00
+  },
+
+  { "@type": "Review", "film": { "@ref": "f_tide" }, "reviewer": { "@ref": "p_erin" }, "rating": 9, "body": "Gorgeous and strange." },
+  { "@type": "Review", "film": { "@ref": "f_tide" }, "reviewer": { "@ref": "p_dan" }, "rating": 7 },
+  { "@type": "Review", "film": { "@ref": "f_wave" }, "reviewer": { "@ref": "p_alice" }, "rating": 6, "body": "Slow but sincere." },
+  { "@type": "Review", "film": { "@ref": "f_night" }, "reviewer": { "@ref": "p_carla" }, "rating": 8 },
+  { "@type": "Review", "film": { "@ref": "f_salt" }, "reviewer": { "@ref": "p_frank" }, "rating": 10, "body": "A quiet masterpiece." },
+
+  {
+    "@type": "Crew",
+    "role": "Camera",
+    "members": [{ "@ref": "p_bob" }, { "@ref": "p_frank" }]
+  },
+  {
+    "@type": "Crew",
+    "role": "Sound",
+    "members": [{ "@ref": "p_erin" }]
+  }
+]

@@ -1,0 +1,67 @@
+# TerminusDB 12 — tutorial stack
+#
+#   docker compose up -d      start
+#   docker compose logs -f    watch logs
+#   docker compose down       stop (data survives)
+#   docker compose down -v    stop AND delete all data
+#
+# Dashboard: http://localhost:6363/dashboard/   (admin / root)
+
+name: terminusdb-tutorial
+
+services:
+  terminusdb:
+    image: terminusdb/terminusdb-server:v12
+    container_name: terminusdb-tutorial
+    restart: unless-stopped
+
+    # Bound to 127.0.0.1 so the server is NOT reachable from your network.
+    # Drop the "127.0.0.1:" prefix only if you really want it exposed.
+    ports:
+      - "127.0.0.1:6363:6363"
+
+    environment:
+      # Password for the built-in `admin` user. Only applied on FIRST start,
+      # when the store is initialised. Changing it later has no effect —
+      # use `terminusdb user password admin` instead (see 10-administration).
+      TERMINUSDB_ADMIN_PASS: ${TERMINUSDB_ADMIN_PASS:-root}
+
+      # Public name the server uses when it builds absolute URIs.
+      TERMINUSDB_SERVER_NAME: ${TERMINUSDB_SERVER_NAME:-localhost}
+
+      # Serve the web dashboard at /dashboard/
+      TERMINUSDB_ENABLE_DASHBOARD: "true"
+
+      # error | warn | info | debug — `debug` is loud but shows every query.
+      TERMINUSDB_LOG_LEVEL: ${TERMINUSDB_LOG_LEVEL:-info}
+
+      # text | json — use json if you ship logs somewhere.
+      TERMINUSDB_LOG_FORMAT: ${TERMINUSDB_LOG_FORMAT:-text}
+
+      # HTTP worker threads. Raise for concurrent read load.
+      TERMINUSDB_SERVER_WORKERS: ${TERMINUSDB_SERVER_WORKERS:-8}
+
+      # Show Prolog stack traces in API errors. Handy while learning,
+      # never enable on anything public.
+      TERMINUSDB_EXPOSE_STACK_TRACES: ${TERMINUSDB_EXPOSE_STACK_TRACES:-true}
+
+    volumes:
+      # Named volume holds ALL database content. Back this up, not the container.
+      - terminusdb_storage:/app/terminusdb/storage
+
+      # Host folder visible to the server, for CSV/RDF import and export.
+      # Inside the container this is /data — see 13-import-export.
+      - ./data:/data
+
+    healthcheck:
+      # The image ships no curl/wget, but it does ship bash, so we use
+      # bash's /dev/tcp to check the port is accepting connections.
+      test: ["CMD", "bash", "-c", "echo > /dev/tcp/127.0.0.1/6363"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+volumes:
+  terminusdb_storage:
+    name: terminusdb_tutorial_storage

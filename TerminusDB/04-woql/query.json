@@ -1,0 +1,23 @@
+{
+  "query": {
+    "@type": "Select",
+    "variables": ["Title", "Year"],
+    "query": {
+      "@type": "And",
+      "and": [
+        {
+          "@type": "Triple",
+          "subject":   { "@type": "NodeValue", "variable": "F" },
+          "predicate": { "@type": "NodeValue", "node": "@schema:title" },
+          "object":    { "@type": "Value",     "variable": "Title" }
+        },
+        {
+          "@type": "Triple",
+          "subject":   { "@type": "NodeValue", "variable": "F" },
+          "predicate": { "@type": "NodeValue", "node": "@schema:year" },
+          "object":    { "@type": "Value",     "variable": "Year" }
+        }
+      ]
+    }
+  }
+}

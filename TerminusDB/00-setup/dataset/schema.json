@@ -1,0 +1,181 @@
+[
+  {
+    "@type": "@context",
+    "@base": "terminusdb:///data/",
+    "@schema": "terminusdb:///schema#",
+    "@documentation": {
+      "@title": "Film Example Schema",
+      "@description": "A small film domain used throughout the TerminusDB tutorial. It deliberately exercises every schema feature: enums, subdocuments, inheritance, tagged unions, sets, lists, arrays and cardinality constraints.",
+      "@authors": ["TerminusDB Tutorial"]
+    }
+  },
+
+  {
+    "@type": "Enum",
+    "@id": "Genre",
+    "@documentation": {
+      "@comment": "Broad film category.",
+      "@values": {
+        "drama": "Serious, character-driven narrative.",
+        "comedy": "Intended to amuse.",
+        "sci_fi": "Speculative science fiction.",
+        "documentary": "Non-fiction.",
+        "thriller": "Suspense-driven."
+      }
+    },
+    "@value": ["drama", "comedy", "sci_fi", "documentary", "thriller"]
+  },
+
+  {
+    "@type": "Class",
+    "@id": "Country",
+    "@documentation": { "@comment": "A country, identified by its name." },
+    "@key": { "@type": "Lexical", "@fields": ["name"] },
+    "name": "xsd:string"
+  },
+
+  {
+    "@type": "Class",
+    "@id": "Coordinate",
+    "@documentation": { "@comment": "A WGS84 point. Identical points share one node." },
+    "@key": { "@type": "ValueHash" },
+    "latitude": "xsd:decimal",
+    "longitude": "xsd:decimal"
+  },
+
+  {
+    "@type": "Class",
+    "@id": "Address",
+    "@documentation": { "@comment": "A postal address. Owned by exactly one parent document." },
+    "@subdocument": [],
+    "@key": { "@type": "Random" },
+    "street": "xsd:string",
+    "city": "xsd:string",
+    "country": "Country"
+  },
+
+  {
+    "@type": "Class",
+    "@id": "Party",
+    "@documentation": { "@comment": "Anything that can be credited on a film: a person or a company." },
+    "@abstract": [],
+    "name": "xsd:string"
+  },
+
+  {
+    "@type": "Class",
+    "@id": "Person",
+    "@inherits": ["Party"],
+    "@key": { "@type": "Random" },
+    "@documentation": {
+      "@comment": "A human being involved in film production.",
+      "@properties": {
+        "name": "Full name, inherited from Party.",
+        "birthDate": "Date of birth, if known.",
+        "address": "Where they live.",
+        "nicknames": "Any number of alternative names."
+      }
+    },
+    "birthDate": { "@type": "Optional", "@class": "xsd:date" },
+    "address": { "@type": "Optional", "@class": "Address" },
+    "nicknames": { "@type": "Set", "@class": "xsd:string" }
+  },
+
+  {
+    "@type": "Class",
+    "@id": "Studio",
+    "@inherits": ["Party"],
+    "@key": { "@type": "Lexical", "@fields": ["name"] },
+    "@documentation": { "@comment": "A production company." },
+    "founded": { "@type": "Optional", "@class": "xsd:gYear" },
+    "headquarters": { "@type": "Optional", "@class": "Address" }
+  },
+
+  {
+    "@type": "Class",
+    "@id": "Film",
+    "@key": { "@type": "Lexical", "@fields": ["title", "year"] },
+    "@documentation": {
+      "@comment": "A motion picture.",
+      "@properties": {
+        "title": "Released title.",
+        "year": "Year of first release.",
+        "genre": "One of the Genre enum values.",
+        "budget": "Production budget in USD.",
+        "cast": "Unordered set of people appearing in the film.",
+        "chapters": "Ordered list of chapter titles.",
+        "seatGrid": "Two-dimensional array, demonstrating Array.",
+        "producer": "The producing party (a Person or a Studio).",
+        "extra": "Free-form JSON that is not schema-checked."
+      }
+    },
+    "title": "xsd:string",
+    "year": "xsd:integer",
+    "genre": "Genre",
+    "budget": { "@type": "Optional", "@class": "xsd:decimal" },
+    "cast": { "@type": "Set", "@class": "Person" },
+    "chapters": { "@type": "List", "@class": "xsd:string" },
+    "seatGrid": { "@type": "Array", "@dimensions": 2, "@class": "xsd:integer" },
+    "producer": { "@type": "Optional", "@class": "Party" },
+    "extra": { "@type": "Optional", "@class": "sys:JSON" }
+  },
+
+  {
+    "@type": "TaggedUnion",
+    "@id": "ContactMethod",
+    "@documentation": { "@comment": "Exactly one of these is present." },
+    "@subdocument": [],
+    "@key": { "@type": "ValueHash" },
+    "email": "xsd:string",
+    "phone": "xsd:string",
+    "none": "sys:Unit"
+  },
+
+  {
+    "@type": "Class",
+    "@id": "Venue",
+    "@documentation": { "@comment": "A cinema. Unfoldable, so it expands inline when referenced." },
+    "@key": { "@type": "Hash", "@fields": ["name", "capacity"] },
+    "@unfoldable": [],
+    "name": "xsd:string",
+    "capacity": "xsd:integer",
+    "location": { "@type": "Optional", "@class": "Coordinate" },
+    "contact": { "@type": "Optional", "@class": "ContactMethod" }
+  },
+
+  {
+    "@type": "Class",
+    "@id": "Screening",
+    "@documentation": { "@comment": "A showing. Exactly one of matinee or evening is set." },
+    "@key": { "@type": "Random" },
+    "@oneOf": [{ "matinee": "xsd:dateTime", "evening": "xsd:dateTime" }],
+    "film": "Film",
+    "venue": "Venue",
+    "ticketPrice": { "@type": "Optional", "@class": "xsd:decimal" }
+  },
+
+  {
+    "@type": "Class",
+    "@id": "Review",
+    "@documentation": { "@comment": "A rating of a film by a person." },
+    "@key": { "@type": "Random" },
+    "film": "Film",
+    "reviewer": "Person",
+    "rating": "xsd:integer",
+    "body": { "@type": "Optional", "@class": "xsd:string" }
+  },
+
+  {
+    "@type": "Class",
+    "@id": "Crew",
+    "@documentation": { "@comment": "A working group of between one and five people." },
+    "@key": { "@type": "Random" },
+    "role": "xsd:string",
+    "members": {
+      "@type": "Set",
+      "@class": "Person",
+      "@min_cardinality": 1,
+      "@max_cardinality": 5
+    }
+  }
+]

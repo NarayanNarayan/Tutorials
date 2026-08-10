@@ -1,0 +1,12 @@
+# Client dependencies — install locally with npm install / pip install
+node_modules/
+package-lock.json
+.venv/
+__pycache__/
+
+# Generated at runtime
+00-setup/.env
+00-setup/data/*.bundle
+00-setup/data/*.ttl
+13-import-export/.csv-query.json
+*.log

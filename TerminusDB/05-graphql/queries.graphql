@@ -1,0 +1,196 @@
+# Every query from 05-graphql/README.md.
+# Run one with:  ./run.sh <name>
+# All of these were executed against TerminusDB 12.0.6 with the seeded dataset.
+
+# --- basics ---------------------------------------------------------------
+
+query basicFilm {
+  Film {
+    title
+    year
+    genre
+  }
+}
+
+query oneById {
+  Film(id: "Film/The%20Tide+2021") {
+    title
+    budget
+  }
+}
+
+# --- filtering ------------------------------------------------------------
+
+query filterStartsWith {
+  Film(filter: { title: { startsWith: "The" } }) {
+    title
+  }
+}
+
+# NOTE: BigInt literals are STRINGS in GraphQL. `gt: 2000` is a type error.
+query filterCombined {
+  Film(filter: { year: { gt: "2000" }, _and: [{ title: { startsWith: "The" } }] }) {
+    title
+    year
+  }
+}
+
+query filterAcrossLink {
+  Film(filter: { producer: { name: { eq: "Lumen Pictures" } } }) {
+    title
+  }
+}
+
+query filterCollection {
+  Film(filter: { cast: { someHave: { name: { startsWith: "Alice" } } } }) {
+    title
+  }
+}
+
+# allOfTerms is case-sensitive. anyOfTerms is unreliable with several
+# terms in 12.0.6 — use _or instead, as here.
+query filterTerms {
+  Film(
+    filter: {
+      _or: [
+        { title: { allOfTerms: "Tide" } }
+        { title: { allOfTerms: "Moonlight" } }
+      ]
+    }
+  ) {
+    title
+  }
+}
+
+query filterNot {
+  Film(filter: { _not: { genre: { eq: comedy } } }) {
+    title
+    genre
+  }
+}
+
+# --- ordering, paging, counting -------------------------------------------
+
+query ordered {
+  Person(orderBy: { name: DESC }, limit: 3, offset: 0) {
+    name
+  }
+}
+
+query multiSort {
+  Film(orderBy: { year: DESC, title: ASC }) {
+    title
+    year
+  }
+}
+
+query counts {
+  total: _count(Film: {})
+  recent: _count(Film: { year: { gt: "2020" } })
+  scifi: _count(Film: { genre: { eq: sci_fi } })
+}
+
+# --- traversal ------------------------------------------------------------
+
+query traversal {
+  Film {
+    title
+    cast {
+      name
+      birthDate
+    }
+    producer {
+      name
+    }
+  }
+}
+
+query nestedSubdocuments {
+  Person {
+    name
+    address {
+      street
+      city
+      country {
+        name
+      }
+    }
+  }
+}
+
+# --- backlinks ------------------------------------------------------------
+
+query backlinks {
+  Person(filter: { name: { eq: "Alice Murphy" } }) {
+    name
+    _cast_of_Film {
+      title
+      year
+    }
+    _members_of_Crew {
+      role
+    }
+  }
+}
+
+query venueScreenings {
+  Venue {
+    name
+    _venue_of_Screening {
+      _id
+    }
+  }
+}
+
+# --- path queries ---------------------------------------------------------
+
+query pathToCast {
+  Film {
+    title
+    _path_to_Person(path: "cast") {
+      name
+    }
+  }
+}
+
+query coStars {
+  Person(filter: { name: { eq: "Alice Murphy" } }) {
+    name
+    _path_to_Person(path: "<cast,cast") {
+      name
+    }
+  }
+}
+
+# --- special fields -------------------------------------------------------
+
+query specialFields {
+  Person(limit: 1) {
+    _id
+    _type
+    _json
+  }
+}
+
+# Inline fragments are NOT supported — generated classes are plain object
+# types, not interfaces. Select _json to reach subclass-only fields.
+query inheritance {
+  Party(include_children: true) {
+    _type
+    name
+    _json
+  }
+}
+
+# --- mutations ------------------------------------------------------------
+# Documents are passed as a JSON *string*.
+
+mutation insertCountry {
+  _commitInfo(author: "me", message: "add a country")
+  _insertDocuments(json: "[{\"@type\":\"Country\",\"name\":\"France\"}]")
+}
+
+mutation deleteCountry {
+  _commitInfo(author: "me", message: "remove a country")
+  _deleteDocuments(ids: ["Country/France"])
+}

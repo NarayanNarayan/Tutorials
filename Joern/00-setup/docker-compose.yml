@@ -1,0 +1,39 @@
+# Joern tutorial stack.
+#
+#   docker compose up -d        start the container
+#   ./joern.sh                  open the Joern shell
+#   docker compose down         stop it
+#
+# Joern is a JVM analysis tool, not a server. The container stays alive so you
+# can exec into it; nothing listens on a port unless you start server mode
+# (see 15-server).
+
+name: joern-tutorial
+
+services:
+  joern:
+    # Joern publishes NO version-tagged images and no `latest` — only `master`
+    # and `nightly`. Pin by digest if you need reproducibility; see README.
+    image: ${JOERN_IMAGE:-ghcr.io/joernio/joern:nightly}
+    container_name: joern-tutorial
+    restart: unless-stopped
+
+    volumes:
+      # The code under analysis, read-only — Joern never needs to write to it.
+      - ./sample:/sample:ro
+      # Joern's workspace: parsed CPGs persist here between sessions.
+      - ./workspace:/workspace
+      # Scripts and query output shared with your machine.
+      - ./scripts:/scripts
+      - ./out:/out
+
+    working_dir: /workspace
+
+    # Joern is memory-hungry on real codebases. Raise for anything large.
+    environment:
+      JAVA_OPTS: ${JOERN_JAVA_OPTS:--Xmx4g}
+
+    stdin_open: true
+    tty: true
+
+    command: ["sleep", "infinity"]

@@ -1,0 +1,3 @@
+# The database directory. `./seed.sh` creates tutorial.lbdb here, and this
+# folder is mounted into both containers as /data (toolbox) and /database
+# (Explorer). The database itself is git-ignored — recreate it with ./seed.sh.

@@ -1,0 +1,51 @@
+# LadybugDB tutorial stack.
+#
+#   docker compose build          build the toolbox image (first time only)
+#   docker compose up -d          start the toolbox and the Explorer UI
+#   docker compose down           stop both (your data survives)
+#
+# LadybugDB is EMBEDDED: `lbug` is not a server, and nothing listens on a port
+# for the database itself. The database is the directory ./data/tutorial.lbdb
+# on your machine, mounted into both containers.
+#
+#   Explorer UI: http://localhost:8000
+
+name: ladybugdb-tutorial
+
+services:
+  # The toolbox: `lbug` shell, Python client, Node client.
+  # It has no server; it just stays alive so you can exec into it.
+  lbug:
+    build:
+      context: .
+      args:
+        LADYBUG_VERSION: ${LADYBUG_VERSION:-0.19.1}
+    image: ladybugdb-tutorial:latest
+    container_name: ladybugdb-tutorial
+    restart: unless-stopped
+    volumes:
+      # The database directory, plus the tutorial files, both visible inside.
+      - ./data:/data
+      - ../:/work
+    stdin_open: true
+    tty: true
+
+  # Browser UI for querying and visualising the same database.
+  #
+  # IMPORTANT: Explorer opens the database READ_WRITE by default and LadybugDB
+  # allows only ONE writer at a time. If the shell cannot open the database,
+  # this container is usually holding the write lock — either stop it, or set
+  # MODE=READ_ONLY below. See the README.
+  explorer:
+    image: ghcr.io/ladybugdb/explorer:latest
+    container_name: ladybugdb-explorer
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./data:/database
+    environment:
+      LBUG_FILE: ${LBUG_FILE:-tutorial.lbdb}
+      MODE: ${EXPLORER_MODE:-READ_ONLY}
+    depends_on:
+      - lbug

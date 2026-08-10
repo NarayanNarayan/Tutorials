@@ -1,0 +1,17 @@
+# The database itself — recreate it with ./seed.sh
+00-setup/data/*.lbdb
+00-setup/data/*.lbdb.wal
+00-setup/data/*.wal
+00-setup/data/dump/
+
+# Local overrides
+00-setup/.env
+
+# `lbug` shell history, written into the working directory
+history.txt
+
+# Client dependencies
+node_modules/
+package-lock.json
+.venv/
+__pycache__/

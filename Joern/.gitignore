@@ -1,0 +1,6 @@
+# Joern's parsed CPGs and generated output — rebuild with importCode/joern-parse
+00-setup/workspace/
+00-setup/out/
+
+# Local overrides
+00-setup/.env

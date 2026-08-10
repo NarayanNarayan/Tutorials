@@ -1,0 +1,3 @@
+Drop extra Neo4j plugin JARs here; the directory is bind-mounted to /plugins.
+Plugins listed in NEO4J_PLUGINS (APOC, GDS) are downloaded by the image itself
+and do not need to be placed here.

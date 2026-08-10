@@ -1,0 +1,19 @@
+movieId,title,released,budget,revenue,runtime,genres
+1,The Matrix,1999,63000000,463517383,136,Action|Sci-Fi
+2,The Matrix Reloaded,2003,150000000,738599701,138,Action|Sci-Fi
+3,The Matrix Revolutions,2003,150000000,427343298,129,Action|Sci-Fi
+4,John Wick,2014,20000000,86011000,101,Action|Thriller
+5,Speed,1994,30000000,350448145,116,Action|Thriller
+6,Point Break,1991,24000000,83531958,122,Action|Thriller
+7,The Devil's Advocate,1997,57000000,152944831,144,Drama|Thriller
+8,A Few Good Men,1992,40000000,243240178,138,Drama|Thriller
+9,Top Gun,1986,15000000,357288178,110,Action|Drama
+10,Jerry Maguire,1996,50000000,273552592,139,Drama|Romance|Comedy
+11,Cloud Atlas,2012,102000000,130482868,172,Drama|Sci-Fi|Adventure
+12,V for Vendetta,2005,54000000,132511035,132,Action|Sci-Fi|Thriller
+13,Ninja Assassin,2009,40000000,61607465,99,Action|Thriller
+14,Something's Gotta Give,2003,80000000,266727664,128,Comedy|Romance
+15,The Replacements,2000,50000000,50054511,118,Comedy|Drama
+16,Apollo 13,1995,52000000,355237933,140,Drama|Adventure
+17,Cast Away,2000,90000000,429632142,143,Drama|Adventure
+18,You've Got Mail,1998,65000000,250821495,119,Comedy|Romance

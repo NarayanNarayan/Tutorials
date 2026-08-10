@@ -1,0 +1,94 @@
+# Neo4j tutorial stack
+#
+#   docker compose up -d        start
+#   docker compose ps           check health
+#   docker compose logs -f      follow logs
+#   docker compose down         stop (data survives in the named volumes)
+#   docker compose down -v      stop and destroy all data
+#
+# Browser: http://localhost:7474    Bolt: bolt://localhost:7687
+# Credentials come from .env (copy .env.example to .env to change them).
+
+services:
+  neo4j:
+    image: neo4j:5.26-community
+    container_name: neo4j-tutorial
+    restart: unless-stopped
+
+    ports:
+      - "7474:7474" # HTTP - Neo4j Browser
+      - "7687:7687" # Bolt - drivers and cypher-shell
+
+    environment:
+      # --- Authentication -------------------------------------------------
+      # Format is user/password. The password must be at least 8 characters.
+      # Set NEO4J_AUTH=none to disable auth entirely (not recommended).
+      NEO4J_AUTH: "${NEO4J_USER:-neo4j}/${NEO4J_PASSWORD:-tutorialpass}"
+
+      # --- Plugins --------------------------------------------------------
+      # The image downloads these on first start, so the initial boot needs
+      # internet access. Drop "graph-data-science" if you only need APOC.
+      NEO4J_PLUGINS: '["apoc", "graph-data-science"]'
+
+      # --- Accepting the license for the bundled plugins ------------------
+      NEO4J_ACCEPT_LICENSE_AGREEMENT: "yes"
+
+      # --- Config -------------------------------------------------------
+      # Neo4j config keys are passed as env vars: prefix with NEO4J_, replace
+      # "." with "_", and escape a literal "_" as "__". So
+      #   server.memory.heap.max_size  ->  NEO4J_server_memory_heap_max__size
+      NEO4J_server_memory_heap_initial__size: "1G"
+      NEO4J_server_memory_heap_max__size: "2G"
+      NEO4J_server_memory_pagecache_size: "1G"
+
+      # Listen on all interfaces inside the container so the ports map out.
+      NEO4J_server_default__listen__address: "0.0.0.0"
+
+      # Keep the transaction log small for a tutorial instance.
+      NEO4J_db_tx__log_rotation_retention__policy: "100M size"
+
+      # Allow queries to run a bit longer than the default while learning.
+      NEO4J_db_transaction_timeout: "120s"
+
+      # --- Procedure security --------------------------------------------
+      # Unrestricted lets APOC/GDS procedures that touch the filesystem or
+      # spawn threads run. Allowlist controls what is callable at all.
+      NEO4J_dbms_security_procedures_unrestricted: "apoc.*,gds.*"
+      NEO4J_dbms_security_procedures_allowlist: "apoc.*,gds.*"
+
+      # --- APOC file import/export ---------------------------------------
+      # Needed for chapter 10. Files are read from and written to /import,
+      # which is bind-mounted to ./import on the host.
+      NEO4J_apoc_import_file_enabled: "true"
+      NEO4J_apoc_export_file_enabled: "true"
+      NEO4J_apoc_import_file_use__neo4j__config: "true"
+
+    volumes:
+      - neo4j_data:/data # graph store; survives `down`, dies on `down -v`
+      - neo4j_logs:/logs # neo4j.log, debug.log, query.log
+      - ./import:/import # CSVs for LOAD CSV and APOC export targets
+      - ./plugins:/plugins # extra JARs you drop in yourself
+      - ./backups:/backups # neo4j-admin dump/backup output
+
+    healthcheck:
+      # cypher-shell is bundled in the image, so this proves the database is
+      # actually accepting queries - not merely that the port is open.
+      test:
+        [
+          "CMD-SHELL",
+          "cypher-shell -u ${NEO4J_USER:-neo4j} -p ${NEO4J_PASSWORD:-tutorialpass} 'RETURN 1' || exit 1",
+        ]
+      interval: 10s
+      timeout: 10s
+      retries: 20
+      start_period: 60s # plugin download on first boot can be slow
+
+    # Neo4j keeps a lot of files open when the page cache is warm.
+    ulimits:
+      nofile:
+        soft: 40000
+        hard: 40000
+
+volumes:
+  neo4j_data:
+  neo4j_logs:

@@ -1,0 +1,2 @@
+Output directory for `neo4j-admin database dump`; bind-mounted to /backups.
+See ../../14-administration/BackupAndRestore.md.

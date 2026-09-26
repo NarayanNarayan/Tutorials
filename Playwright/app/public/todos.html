@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Todos · Acme Tasks</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+    <h1>Todos</h1>
+    <section>
+      <form id="new-todo-form">
+        <label for="new-todo">New todo</label>
+        <input id="new-todo" type="text" placeholder="What needs to be done?">
+        <button type="submit">Add</button>
+      </form>
+      <p id="todo-error" class="error" role="alert"></p>
+      <p id="loading" aria-live="polite">Loading todos…</p>
+      <ul class="todo-list" aria-label="Todo items" data-testid="todo-list"></ul>
+      <footer>
+        <span data-testid="todo-count"></span>
+        <span class="filters" role="group" aria-label="Filter">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="active" aria-pressed="false">Active</button>
+          <button type="button" data-filter="completed" aria-pressed="false">Completed</button>
+        </span>
+        <button type="button" id="clear-completed">Clear completed</button>
+      </footer>
+    </section>
+  </main>
+  <script src="/static/nav.js"></script>
+  <script src="/static/todos.js"></script>
+</body>
+</html>

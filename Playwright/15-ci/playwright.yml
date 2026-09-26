@@ -1,0 +1,91 @@
+# Example GitHub Actions workflow for this tutorial.
+# To use it in a repo whose root is this Playwright folder, copy it to
+# .github/workflows/playwright.yml. In this monorepo, keep `working-directory: Playwright`.
+name: Playwright
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    timeout-minutes: 20
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Playwright
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1/2, 2/2]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: Playwright/package-lock.json
+
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+
+      - name: Run tests
+        run: npx playwright test --shard=${{ matrix.shard }} --reporter=blob
+
+      - name: Upload blob report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: blob-report-${{ strategy.job-index }}
+          path: Playwright/blob-report
+          retention-days: 1
+
+  merge-reports:
+    # Combine the shards' results into one HTML report.
+    if: ${{ !cancelled() }}
+    needs: [test]
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Playwright
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: Playwright/package-lock.json
+      - run: npm ci
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: Playwright/all-blob-reports
+          pattern: blob-report-*
+          merge-multiple: true
+
+      - run: npx playwright merge-reports --reporter html ./all-blob-reports
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: Playwright/playwright-report
+          retention-days: 14
+
+  visual:
+    # Screenshot baselines are platform-specific; run them in the pinned official image
+    # so every run renders identically. The committed baselines are *-win32.png, so
+    # this job fails until you generate the *-linux.png ones in the same image
+    # (see the README's Docker section) and commit them.
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.63.0-noble
+    defaults:
+      run:
+        working-directory: Playwright
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci
+      - run: npm run test:visual
+        env:
+          HOME: /root

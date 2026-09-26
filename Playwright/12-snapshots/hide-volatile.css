@@ -1,0 +1,2 @@
+/* Injected only while taking the screenshot. */
+ul.todo-list button { visibility: hidden; }

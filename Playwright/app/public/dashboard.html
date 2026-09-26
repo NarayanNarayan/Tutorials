@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard · Acme Tasks</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+    <h1>Dashboard</h1>
+    <section>
+      <p id="greeting">Loading…</p>
+      <button id="logout">Sign out</button>
+    </section>
+  </main>
+  <script src="/static/nav.js"></script>
+  <script>
+    fetch('/api/me').then(r => r.json()).then(({ user }) => {
+      document.getElementById('greeting').textContent = `Welcome back, ${user}!`;
+    });
+    document.getElementById('logout').addEventListener('click', async () => {
+      await fetch('/api/logout', { method: 'POST' });
+      location.href = '/login';
+    });
+  </script>
+</body>
+</html>

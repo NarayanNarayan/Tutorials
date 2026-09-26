@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Playground · Acme Tasks</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+    <h1>Playground</h1>
+    <p>One of every awkward widget a real app has.</p>
+
+    <section aria-labelledby="h-form">
+      <h2 id="h-form">Form controls</h2>
+      <label for="full-name">Full name</label>
+      <input id="full-name" type="text" placeholder="Jane Doe">
+
+      <label for="country">Country</label>
+      <select id="country">
+        <option value="">Choose…</option>
+        <option value="in">India</option>
+        <option value="uk">United Kingdom</option>
+        <option value="us">United States</option>
+      </select>
+
+      <fieldset>
+        <legend>Plan</legend>
+        <label><input type="radio" name="plan" value="free" checked> Free</label>
+        <label><input type="radio" name="plan" value="pro"> Pro</label>
+        <label><input type="radio" name="plan" value="team"> Team</label>
+      </fieldset>
+
+      <label><input type="checkbox" id="terms"> I accept the terms</label>
+
+      <label for="notes">Notes</label>
+      <textarea id="notes" rows="2"></textarea>
+
+      <label for="start-date">Start date</label>
+      <input id="start-date" type="date">
+
+      <p><button id="submit-form" disabled>Submit</button></p>
+      <p id="form-result" role="status"></p>
+    </section>
+
+    <section aria-labelledby="h-wait">
+      <h2 id="h-wait">Things that take time</h2>
+      <button id="load-data">Load data</button>
+      <p id="data-result" aria-live="polite"></p>
+      <button id="late-button" class="hidden">I appear late</button>
+      <p><button id="toast-button">Show toast</button></p>
+      <p id="toast" role="status" class="hidden">Saved!</p>
+      <p>Current time: <time id="clock"></time></p>
+    </section>
+
+    <section aria-labelledby="h-mouse">
+      <h2 id="h-mouse">Mouse &amp; keyboard</h2>
+      <p>
+        <button id="hover-target">Hover me</button><span class="tooltip" role="tooltip">Here is a tooltip</span>
+      </p>
+      <p><button id="dbl">Double-click me</button> <span id="dbl-result"></span></p>
+      <p><button id="ctx">Right-click me</button> <span id="ctx-result"></span></p>
+      <label for="keys">Press keys here</label>
+      <input id="keys" type="text">
+      <p>Last key: <kbd id="last-key">none</kbd></p>
+      <div class="dnd">
+        <ul id="backlog" aria-label="Backlog">
+          <li draggable="true" id="card-a">Card A</li>
+          <li draggable="true" id="card-b">Card B</li>
+        </ul>
+        <ul id="done-column" aria-label="Done"></ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-files">
+      <h2 id="h-files">Files</h2>
+      <label for="upload">Attachment</label>
+      <input id="upload" type="file" multiple>
+      <ul id="upload-list" aria-label="Selected files"></ul>
+      <p><button id="download">Download report</button></p>
+    </section>
+
+    <section aria-labelledby="h-dialogs">
+      <h2 id="h-dialogs">Dialogs, tabs and frames</h2>
+      <p>
+        <button id="alert-btn">Alert</button>
+        <button id="confirm-btn">Delete account</button>
+        <button id="prompt-btn">Rename</button>
+      </p>
+      <p id="dialog-result" role="status"></p>
+      <p><a href="/todos" target="_blank" rel="noopener">Open todos in a new tab</a></p>
+      <iframe title="Embedded widget" src="/frame" width="320" height="90"></iframe>
+      <p><user-card name="Ada Lovelace"></user-card></p>
+    </section>
+
+    <section aria-labelledby="h-table">
+      <h2 id="h-table">Team</h2>
+      <table>
+        <thead><tr><th>Name</th><th>Role</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td>Alice</td><td>Admin</td><td><button>Edit</button></td></tr>
+          <tr><td>Bob</td><td>Editor</td><td><button>Edit</button></td></tr>
+          <tr><td>Carol</td><td>Viewer</td><td><button>Edit</button></td></tr>
+        </tbody>
+      </table>
+      <p id="table-result" role="status"></p>
+    </section>
+
+    <section aria-labelledby="h-env">
+      <h2 id="h-env">Environment</h2>
+      <p data-testid="viewport"></p>
+      <p data-testid="locale"></p>
+      <p data-testid="color-scheme"></p>
+      <button id="locate">Where am I?</button>
+      <p data-testid="position"></p>
+    </section>
+  </main>
+  <script src="/static/nav.js"></script>
+  <script src="/static/playground.js"></script>
+</body>
+</html>

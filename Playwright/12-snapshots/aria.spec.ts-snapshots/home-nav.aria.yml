@@ -1,0 +1,12 @@
+- navigation "Main":
+  - link "Home":
+    - /url: /
+  - text: ·
+  - link "Todos":
+    - /url: /todos
+  - text: ·
+  - link "Playground":
+    - /url: /playground
+  - text: ·
+  - link "Dashboard":
+    - /url: /dashboard

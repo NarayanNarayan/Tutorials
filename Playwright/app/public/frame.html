@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><title>Embedded widget</title></head>
+<body style="font-family: system-ui; margin: 8px;">
+  <label for="coupon">Coupon</label>
+  <input id="coupon" type="text">
+  <button id="apply">Apply</button>
+  <p id="coupon-result"></p>
+  <script>
+    document.getElementById('apply').addEventListener('click', () => {
+      const code = document.getElementById('coupon').value;
+      document.getElementById('coupon-result').textContent = code === 'SAVE10' ? '10% off applied' : 'Invalid coupon';
+    });
+  </script>
+</body>
+</html>

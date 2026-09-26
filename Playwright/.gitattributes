@@ -1,0 +1,2 @@
+# Byte-exact fixtures: the upload test asserts on the file size.
+03-actions/fixtures/** -text

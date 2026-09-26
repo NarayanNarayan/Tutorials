@@ -1,0 +1,23 @@
+{
+  "name": "playwright-tutorial",
+  "version": "1.0.0",
+  "description": "Hands-on Playwright Test tutorial against a bundled sample app",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "app": "node app/server.mjs",
+    "test": "playwright test",
+    "test:ui": "playwright test --ui",
+    "test:headed": "playwright test --headed",
+    "test:visual": "cross-env VISUAL=1 playwright test --grep @visual",
+    "report": "playwright show-report",
+    "codegen": "playwright codegen http://localhost:3100",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^24.0.0",
+    "cross-env": "^7.0.3",
+    "typescript": "^5.8.3"
+  }
+}

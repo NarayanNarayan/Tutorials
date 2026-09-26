@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · Acme Tasks</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+    <h1>Sign in</h1>
+    <section>
+      <form id="login-form" novalidate>
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" autocomplete="username" required>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <p>
+          <label><input type="checkbox" name="remember"> Remember me</label>
+        </p>
+        <button type="submit">Sign in</button>
+        <p id="login-error" class="error" role="alert"></p>
+      </form>
+      <p><small>Try <code>demo</code> / <code>secret</code>.</small></p>
+    </section>
+  </main>
+  <script src="/static/nav.js"></script>
+  <script>
+    const form = document.getElementById('login-form');
+    const error = document.getElementById('login-error');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      error.textContent = '';
+      const username = form.username.value.trim();
+      const password = form.password.value;
+      if (!username || !password) {
+        error.textContent = 'Username and password are required';
+        return;
+      }
+      const res = await fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password }),
+      });
+      if (res.ok) {
+        location.href = new URLSearchParams(location.search).get('next') ?? '/dashboard';
+      } else {
+        error.textContent = (await res.json()).error;
+      }
+    });
+  </script>
+</body>
+</html>

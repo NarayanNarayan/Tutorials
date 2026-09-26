@@ -1,0 +1,7 @@
+node_modules/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+# Saved login sessions contain live cookies — never commit them.
+playwright/.auth/

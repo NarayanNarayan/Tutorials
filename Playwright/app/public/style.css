@@ -1,0 +1,23 @@
+* { box-sizing: border-box; }
+body { font: 16px/1.5 system-ui, sans-serif; margin: 0; color: #1d1d1f; background: #fafafa; }
+header { background: #1e3a5f; color: #fff; padding: 12px 24px; display: flex; gap: 24px; align-items: center; }
+header a { color: #cfe3ff; text-decoration: none; }
+header a[aria-current="page"] { color: #fff; font-weight: 600; }
+main { max-width: 760px; margin: 32px auto; padding: 0 16px; }
+section { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 16px 20px; margin-bottom: 20px; }
+h2 { margin-top: 0; font-size: 1.1rem; }
+label { display: block; margin: 8px 0 4px; }
+input[type=text], input[type=password], select, textarea { font: inherit; padding: 6px 8px; width: 100%; max-width: 320px; }
+button { font: inherit; padding: 6px 14px; cursor: pointer; }
+.error { color: #b00020; }
+.hidden { display: none; }
+ul.todo-list { list-style: none; padding: 0; }
+ul.todo-list li { display: flex; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid #eee; }
+ul.todo-list li.completed span { text-decoration: line-through; color: #888; }
+ul.todo-list li button { margin-left: auto; }
+.filters button[aria-pressed="true"] { font-weight: 700; }
+.tooltip { visibility: hidden; background: #333; color: #fff; padding: 4px 8px; border-radius: 4px; margin-left: 8px; }
+#hover-target:hover + .tooltip { visibility: visible; }
+.dnd { display: flex; gap: 16px; }
+.dnd ul { min-height: 80px; min-width: 140px; border: 2px dashed #bbb; padding: 8px; list-style: none; }
+.dnd li { background: #e8f0fe; margin: 4px 0; padding: 4px 8px; cursor: grab; }
